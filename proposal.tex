@@ -1,0 +1,120 @@
+% Created 2026-03-20 Fri 22:57
+% Intended LaTeX compiler: pdflatex
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titling}
+\setlength{\droptitle}{-2.5cm}
+\pretitle{\begin{flushleft}\LARGE\bfseries}
+\posttitle{\par\end{flushleft}}
+\preauthor{\begin{flushleft}\large}
+\postauthor{\par\end{flushleft}}
+\predate{\begin{flushleft}\large}
+\postdate{\par\end{flushleft}}
+\author{Shriram Ravindranathan}
+\date{\today}
+\title{Computational Psycholinguistics : Project Proposal\\\medskip
+\large Roll Number: 2024201056}
+\hypersetup{
+ pdfauthor={Shriram Ravindranathan},
+ pdftitle={Computational Psycholinguistics : Project Proposal},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 30.2 (Org mode 9.7.11)}, 
+ pdflang={English}}
+\begin{document}
+
+\maketitle
+\section*{Traxler Chapter 7 Video:}
+\label{sec:org3df6f73}
+\href{https://iiithydstudents-my.sharepoint.com/:v:/g/personal/shriram\_r\_students\_iiit\_ac\_in/IQAnH4pHERwDQKKhzwME6951AT2oN-mhKQAHjveA\_fLlQRQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0\&e=mKH3Xh}{Video Link}
+\section*{Project Title}
+\label{sec:orga22b0f6}
+Probing the "Standard Pragmatic View": A Layer-wise Analysis of Metaphor
+Processing in BERT and Llama 3
+\section*{Research Questions and Hypotheses}
+\label{sec:org4abbf8d}
+\subsection*{Research Questions}
+\label{sec:org7279e60}
+\begin{enumerate}
+\item Does the model's internal processing align with Traxler's "Standard
+Pragmatic View"? Specifically, do early layers represent the literal
+meaning of a metaphor before later layers resolve to the intended
+figurative meaning?
+\item Does a modern Causal LLM (Llama 3) show "Parallel Access" (early
+metaphorical resolution) compared to a Masked Language Model (BERT)?
+\item Is the final decision of the model guided by this internal semantic
+shift or simply biased by the frequency of words in the literal
+options?
+\end{enumerate}
+\subsection*{Hypotheses}
+\label{sec:org17ceed0}
+\begin{itemize}
+\item H1: In line with the Standard Pragmatic View, lower layers will show
+higher mathematical similarity to the incorrect literal meaning, while
+higher layers will show a significant shift toward the correct
+metaphorical interpretation.
+\item H2: Llama 3, due to its larger training scale and causal architecture,
+will resolve metaphorical meanings in earlier layers than BERT.
+\item H3: Final choice accuracy will correlate with the layer-wise semantic
+shift, but will remain susceptible to word-frequency biases in cases
+where the metaphorical meaning is highly "novel" (traxler).
+\end{itemize}
+\section*{Methods}
+\label{sec:org5eb5424}
+\begin{enumerate}
+\item Data Preparation: Utilize the Fig-QA dataset to extract metaphorical
+sentences paired with their correct figurative and incorrect literal
+paraphrases.
+
+\item Model Processing: Run the dataset through two distinct architectures:
+\begin{itemize}
+\item BERT-base (Encoder/Masked)
+\item Llama-3-8B (Causal/Autoregressive)
+\end{itemize}
+
+\item Measurement: Extract hidden-state embeddings from three representative
+points: the Bottom (initial layers), the Middle, and the Top (final
+output layer).
+
+\item Analysis:
+\begin{itemize}
+\item Calculate Cosine Similarity between the metaphor sentence and both
+literal options (Correct vs. Incorrect) at each of the three points.
+\item Plot the "Literal-to-Metaphorical" trajectory across layers to
+visualize the resolution process.
+\item Compare these trajectories against a baseline frequency check to
+ensure the model isn't just favoring common-sounding literal
+phrases.
+\end{itemize}
+\end{enumerate}
+\section*{Dataset}
+\label{sec:org4a87492}
+\begin{itemize}
+\item Fig-QA: A dataset of human-written creative metaphors paired with
+literal meanings in a Winograd schema format.
+{[}\url{https://github.com/nightingal3/Fig-QA}]
+\end{itemize}
+\section*{Key Research Paper References}
+\label{sec:orgbd727cb}
+\begin{enumerate}
+\item Traxler, M. J. Introduction to Psycholinguistics:
+Understanding Language Science. Chapter 7: Non-Literal Language Processing
+\item Liu, E., Cui, C., Zheng, K., \& Neubig, G. (2022). Testing the
+Ability of Language Models to Interpret Figurative Language.
+\url{https://aclanthology.org/2022.naacl-main.330.pdf}
+\item Pedinotti, P., Di Palma, E., Cerini, L., \& Lenci, A. (2021). A
+howling success or a working sea? Testing what BERT knows about
+metaphors. \url{https://aclanthology.org/2021.blackboxnlp-1.13.pdf}
+\end{enumerate}
+\end{document}

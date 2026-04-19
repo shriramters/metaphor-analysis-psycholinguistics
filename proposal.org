@@ -1,0 +1,78 @@
+#+TITLE: Computational Psycholinguistics : Project Proposal
+#+AUTHOR: Shriram Ravindranathan
+#+SUBTITLE: Roll Number: 2024201056
+#+OPTIONS: toc:nil num:nil ^:nil
+
+#+LATEX_HEADER: \usepackage[margin=0.5in]{geometry}
+#+LATEX_HEADER: \usepackage{titling}
+#+LATEX_HEADER: \setlength{\droptitle}{-2.5cm}
+#+LATEX_HEADER: \pretitle{\begin{flushleft}\LARGE\bfseries}
+#+LATEX_HEADER: \posttitle{\par\end{flushleft}}
+#+LATEX_HEADER: \preauthor{\begin{flushleft}\large}
+#+LATEX_HEADER: \postauthor{\par\end{flushleft}}
+#+LATEX_HEADER: \predate{\begin{flushleft}\large}
+#+LATEX_HEADER: \postdate{\par\end{flushleft}}
+
+* Project Title
+Probing the "Standard Pragmatic View": A Layer-wise Analysis of Metaphor
+Processing in BERT and Llama 3
+
+* Research Questions and Hypotheses
+** Research Questions
+1. Does the model's internal processing align with Traxler's "Standard
+   Pragmatic View"? Specifically, do early layers represent the literal
+   meaning of a metaphor before later layers resolve to the intended
+   figurative meaning?
+2. Does a modern Causal LLM (Llama 3) show "Parallel Access" (early
+   metaphorical resolution) compared to a Masked Language Model (BERT)?
+3. Is the final decision of the model guided by this internal semantic
+   shift or simply biased by the frequency of words in the literal
+   options?
+
+** Hypotheses
+- H1: In line with the Standard Pragmatic View, lower layers will show
+  higher mathematical similarity to the incorrect literal meaning, while
+  higher layers will show a significant shift toward the correct
+  metaphorical interpretation.
+- H2: Llama 3, due to its larger training scale and causal architecture,
+  will resolve metaphorical meanings in earlier layers than BERT.
+- H3: Final choice accuracy will correlate with the layer-wise semantic
+  shift, but will remain susceptible to word-frequency biases in cases
+  where the metaphorical meaning is highly "novel" (traxler).
+
+* Methods
+1. Data Preparation: Utilize the Fig-QA dataset to extract metaphorical
+   sentences paired with their correct figurative and incorrect literal
+   paraphrases.
+
+2. Model Processing: Run the dataset through two distinct architectures:
+   - BERT-base (Encoder/Masked)
+   - Llama-3-8B (Causal/Autoregressive)
+
+3. Measurement: Extract hidden-state embeddings from three representative
+   points: the Bottom (initial layers), the Middle, and the Top (final
+   output layer).
+
+4. Analysis:
+   - Calculate Cosine Similarity between the metaphor sentence and both
+     literal options (Correct vs. Incorrect) at each of the three points.
+   - Plot the "Literal-to-Metaphorical" trajectory across layers to
+     visualize the resolution process.
+   - Compare these trajectories against a baseline frequency check to
+     ensure the model isn't just favoring common-sounding literal
+     phrases.
+
+* Dataset
+- Fig-QA: A dataset of human-written creative metaphors paired with
+  literal meanings in a Winograd schema format.
+  [[[https://github.com/nightingal3/Fig-QA]]]
+
+* Key Research Paper References
+1. Traxler, M. J. Introduction to Psycholinguistics:
+   Understanding Language Science. Chapter 7: Non-Literal Language Processing
+2. Liu, E., Cui, C., Zheng, K., & Neubig, G. (2022). Testing the
+   Ability of Language Models to Interpret Figurative Language.
+   [[https://aclanthology.org/2022.naacl-main.330.pdf]]
+3. Pedinotti, P., Di Palma, E., Cerini, L., & Lenci, A. (2021). A
+   howling success or a working sea? Testing what BERT knows about
+   metaphors. [[https://aclanthology.org/2021.blackboxnlp-1.13.pdf]]
